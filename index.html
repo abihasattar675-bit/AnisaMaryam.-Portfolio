@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anisa Digital Solutions</title>
+<meta name="claude:search" content="Portfolio website of Anisa Digital Solutions, a freelance design studio. It shows book covers, LinkedIn banners, social media posts, presentations, Word documents and digital products with captions, autoplaying slideshows and a contact section. Dark navy and turquoise design with a light mode switch. Also known as a graphic designer portfolio or creative services website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700;1,800&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('adsMode');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+<style>
+/* Layout idea: dark navy world with a floating light header bar, centered hero over a clear portrait watermark, one-screen sections, sample cards with captions. */
+:root{
+  --bg:#071126; --bg2:#0a1733; --line:rgba(120,190,255,.18);
+  --fz:#2fd6e4; --fz2:#1a9fe0; --ink:#f5f9ff; --mute:#aebfdf;
+  --card:linear-gradient(160deg,rgba(20,55,122,.42),rgba(13,31,69,.62));
+  --chip:linear-gradient(135deg,rgba(47,214,228,.18),rgba(26,159,224,.08));
+  --chipline:rgba(47,214,228,.42);
+  --btn:linear-gradient(135deg,#2fd6e4,#1a9fe0); --btn-ink:#04162e;
+  --ico-bg:rgba(47,214,228,.12); --ico:#2fd6e4;
+  --nav-bg:rgba(255,255,255,.95); --nav-ink:#0b1f4a;
+  --wm-op:.2; --wm-filter:brightness(1.7) saturate(1.1); --glow:rgba(47,214,228,.1); --stage:#0a1733;
+  --display:'Sora','Segoe UI',system-ui,sans-serif; --body:'Manrope','Segoe UI',system-ui,sans-serif; --serif:'Playfair Display',Georgia,serif;
+  color-scheme:dark;
+}
+html[data-mode="light"]{
+  --bg:#f3f7ff; --bg2:#e7eefc; --line:rgba(14,48,110,.15);
+  --fz:#0693a8; --fz2:#1565c0; --ink:#0b1f4a; --mute:#4a5f87;
+  --card:linear-gradient(160deg,#ffffff,#edf3ff);
+  --chip:linear-gradient(135deg,rgba(6,147,168,.14),rgba(21,101,192,.07));
+  --chipline:rgba(6,147,168,.4);
+  --btn:linear-gradient(135deg,#0a9bb0,#1565c0); --btn-ink:#ffffff;
+  --ico-bg:#0b2a63; --ico:#7ee8f2;
+  --nav-bg:rgba(255,255,255,.97); --wm-op:.14; --wm-filter:none; --glow:rgba(6,147,168,.1); --stage:#dfe9fb;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(13px,calc(4px + .5svh + .55vw),17px);scroll-behavior:smooth;scroll-padding-top:5.4rem}
+@media (min-width:900px) and (min-height:620px){html{scroll-snap-type:y proximity}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative;transition:background .35s,color .35s}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 90% 0%,var(--glow),transparent 60%),radial-gradient(60% 50% at 0% 100%,var(--glow),transparent 60%)}
+main,footer{position:relative;z-index:1}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--fz);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+.kicker{font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fz)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,min(3.4vw,5.6svh),2.7rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.5rem;border-radius:999px;font-family:var(--display);font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn svg{width:1.05em;height:1.05em;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--btn);color:var(--btn-ink);box-shadow:0 10px 28px -12px var(--fz)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 16px 34px -12px var(--fz)}
+.btn-ghost{border-color:var(--line);background:rgba(127,160,220,.08)}
+.btn-ghost:hover{border-color:var(--fz);transform:translateY(-3px)}
+.sec{min-height:calc(100svh - 5rem);display:flex;align-items:center;padding:clamp(1.5rem,5svh,3.5rem) 0;scroll-snap-align:start}
+.sec>.wrap{width:min(1180px,100% - 2rem)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:.55;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 38%}}
+
+/* gentle extra motion */
+@keyframes fromL{from{opacity:.4;transform:translateX(-46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:.4;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:.3;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .ph.rv,.portrait.rv{animation:fromL linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .about .wrap>div:last-child.rv,.contact .wrap>div:first-child.rv{animation:fromR linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .contact .wrap>div:first-child.rv{animation-name:fromL}
+  .portrait.rv{animation-name:fromR}
+  .chips li,.item,.dcard,.card,.pl,.chat{animation:pop linear both;animation-timeline:view();animation-range:entry calc(var(--i,0)*7%) entry calc(45% + var(--i,0)*7%)}
+}
+.thumb{will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:60;padding:.6rem 0;pointer-events:none}
+.pillnav{pointer-events:auto;width:min(1180px,100% - 1.2rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.9rem;padding:.4rem .5rem .4rem 1.1rem;border-radius:999px;background:var(--nav-bg);color:var(--nav-ink);box-shadow:0 10px 34px -12px rgba(0,0,0,.45);border:1px solid rgba(14,48,110,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex:none}
+.brand img{height:2.7rem;width:auto}
+.brand span{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.brand span b{color:#0693a8;font-weight:700}
+.pillnav nav ul{display:flex;gap:.2rem;list-style:none;padding:0}
+.pillnav nav a{display:block;padding:.55rem 1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1.02rem;color:#2c4170;transition:color .2s,background .2s}
+.pillnav nav a:hover,.pillnav nav a.on{color:#0b1f4a;background:rgba(6,147,168,.12)}
+.nav-r{display:flex;align-items:center;gap:.5rem;flex:none}
+.mode,.burger{width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid rgba(14,48,110,.14);background:#fff;color:#0b1f4a;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.mode:hover,.burger:hover{background:#e8f4fb;border-color:#0693a8}
+.mode svg,.burger svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode .sun{display:none}
+html[data-mode="light"] .mode .sun{display:block}
+html[data-mode="light"] .mode .moon{display:none}
+.lt{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;background:#0b2a63;color:#fff;font-family:var(--display);font-weight:600;font-size:.98rem;text-decoration:none;transition:transform .25s,background .25s}
+.lt:hover{background:#0a3f8f;transform:translateY(-2px)}
+.lt svg{width:1em;height:1em;stroke:#7ee8f2;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:none}
+@media (max-width:900px){
+  .burger{display:grid}
+  .brand span{display:none}
+  .pillnav nav{position:absolute;left:0;right:0;top:calc(100% + .5rem);background:var(--nav-bg);border-radius:1.4rem;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);padding:.6rem;display:none}
+  .pillnav nav.open{display:block}
+  .pillnav nav ul{flex-direction:column}
+  .pillnav nav a{padding:.8rem 1rem;font-size:1.05rem}
+  .lt{padding:.7rem 1.1rem}
+}
+@media (max-width:420px){.lt{display:none}.pillnav{padding-left:.9rem}}
+</style>
+<div class="pillnav">
+  <a class="brand" href="#top" aria-label="Anisa Digital Solutions, home"><img src="img/logo-header.png" alt="Anisa Digital Solutions logo" width="620" height="299"><span>Anisa <b>Maryam</b></span></a>
+  <nav id="menu" aria-label="Main">
+    <ul>
+      <li><a href="#top" data-s="top">Home</a></li>
+      <li><a href="#about" data-s="about">About</a></li>
+      <li><a href="#services" data-s="services">Services</a></li>
+      <li><a href="#why-me" data-s="why-me">Why Me</a></li>
+      <li><a href="#contact" data-s="contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-r">
+    <button class="mode" id="mode" aria-label="Switch to light mode" title="Light or dark mode">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="lt" href="#contact">Let's Talk <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+</header>
+
+<main id="top">
+
+<section class="sec hero">
+<style>
+.hero{position:relative;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(img/watermark.png) center bottom/auto min(94svh,880px) no-repeat;opacity:var(--wm-op);filter:var(--wm-filter)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 50%,#000,transparent)}
+.dot{position:absolute;width:.8rem;height:.8rem;border-radius:50%;background:var(--fz);opacity:.35;animation:bob 7s ease-in-out infinite}
+.dot:nth-of-type(1){left:7%;top:24%}.dot:nth-of-type(2){right:9%;top:16%;animation-delay:-2s;width:1.1rem;height:1.1rem}.dot:nth-of-type(3){left:12%;bottom:18%;animation-delay:-4s}.dot:nth-of-type(4){right:14%;bottom:24%;animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-16px)}}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:rgba(127,160,220,.08);font-family:var(--display);font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fz)}
+.pill i{width:.5rem;height:.5rem;border-radius:50%;background:var(--fz);box-shadow:0 0 12px var(--fz)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,min(4.4vw,7.6svh),62px);line-height:1.12;letter-spacing:-.035em;margin:clamp(.9rem,2.6svh,1.6rem) 0 clamp(.8rem,2.2svh,1.3rem);max-width:21em;text-wrap:balance}
+h1 .l2{display:block;font-weight:300;letter-spacing:-.025em}
+.so{position:relative;display:inline-block;font-family:var(--serif);font-style:italic;font-weight:800;font-size:1.16em;letter-spacing:-.01em;padding:0 .12em .06em .04em;background:linear-gradient(100deg,var(--fz) 0%,var(--fz2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(47,214,228,.35))}
+html[data-mode="light"] .so{filter:none}
+.so svg{position:absolute;right:-.28em;top:-.18em;width:.5em;height:.5em;fill:var(--fz);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.6) rotate(25deg);opacity:.55}}
+.hero p.lead b,.about p b{color:var(--ink);font-weight:700}
+.hero p.lead{max-width:60ch;color:var(--mute);font-size:clamp(.95rem,1.15vw + .35svh,1.12rem)}
+.cta{display:flex;align-items:center;justify-content:center;gap:clamp(.6rem,1.6vw,1.1rem);flex-wrap:wrap;margin-top:clamp(1rem,3.4svh,2rem)}
+.or{color:var(--mute);font-weight:600;font-size:.95rem}
+.ico-row{display:flex;gap:.6rem}
+.ib{width:3rem;height:3rem;border-radius:.95rem;background:var(--ico-bg);color:var(--ico);border:1px solid var(--chipline);display:grid;place-items:center;text-decoration:none;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.ib svg{width:1.45rem;height:1.45rem;fill:currentColor}
+.ib svg.st{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{transform:translateY(-4px);background:var(--btn);color:var(--btn-ink);box-shadow:0 12px 24px -10px var(--fz)}
+.hr{animation:rise .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*100ms)}
+@media (max-width:700px){.hero{padding-top:2rem}}
+</style>
+<i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+<div class="wrap">
+  <span class="pill hr" style="--i:0"><i></i>Anisa Digital Solutions</span>
+  <h1 class="hr" style="--i:1">Creative Design &amp; Document Solutions <span class="l2">That Make Your Business <em class="so">Stand Out<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></em></span></h1>
+  <p class="lead hr" style="--i:2">From eye-catching <b>banners</b>, <b>LinkedIn profile</b>, <b>thumbnails</b>, <b>professional cover pages</b> and engaging <b>social media posts</b> to polished <b>presentations</b> and expertly formatted <b>MS Word documents</b>, I help turn your ideas into professional results.</p>
+  <div class="cta hr" style="--i:3">
+    <a class="btn btn-main" href="#contact">Let's Work Together <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <span class="or">Or DM on:</span>
+    <div class="ico-row">
+      <a class="ib" href="mailto:abihasattar675@gmail.com" aria-label="Email"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      <a class="ib" href="https://www.linkedin.com/in/anisa-maryam-231477411/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a class="ib" href="https://www.instagram.com/anisa.digitalhub/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sec about" id="about">
+<style>
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.2rem,5vw,4.5rem);align-items:center}
+.ph{position:relative;display:grid;place-items:end center;min-height:min(60svh,30rem)}
+.ph::before{content:"";position:absolute;width:min(88%,26rem);aspect-ratio:1;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(47,214,228,.34),rgba(20,55,122,.3) 55%,transparent 72%);border:1px solid var(--chipline)}
+.ph img{position:relative;height:min(62svh,31rem);width:auto;max-width:100%;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);filter:drop-shadow(0 20px 28px rgba(0,0,0,.35))}
+.ph .tag{position:absolute;left:0;bottom:1.2rem;padding:.6rem 1.1rem;border-radius:1rem;background:var(--nav-bg);color:var(--nav-ink);box-shadow:0 12px 30px -14px rgba(0,0,0,.5);font-family:var(--display);font-weight:700;font-size:.95rem;line-height:1.3}
+.ph .tag small{display:block;font-family:var(--body);font-weight:600;font-size:.74rem;color:#0693a8}
+.about h2{margin:.5rem 0 .9rem}
+.about h2 span{color:var(--fz)}
+.about p{color:var(--mute);margin-bottom:.8rem;max-width:62ch;font-size:.98rem}
+.about .lbl{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:1rem 0 .55rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin-bottom:1rem}
+.chips li{list-style:none;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:.85rem;border:1px solid var(--chipline);background:var(--chip);font-weight:600;font-size:.88rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.chips li::before{content:"";width:.5rem;height:.5rem;border-radius:.15rem;transform:rotate(45deg);background:var(--btn)}
+.chips li:hover{transform:translateY(-3px);border-color:var(--fz);box-shadow:0 10px 22px -12px var(--fz)}
+.about p.close{color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.05rem;margin:.6rem 0 0}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr}.ph{min-height:0}.ph img{height:min(46svh,22rem)}}
+</style>
+<div class="wrap">
+  <div class="ph rv">
+    <img src="img/about.png" alt="Anisa Maryam standing with arms crossed" width="900" height="975" loading="lazy">
+    <div class="tag">Anisa Maryam<small>Trusted by Hundreds of Clients</small></div>
+  </div>
+  <div class="rv">
+    <span class="kicker">About</span>
+    <h2>Hi, I'm <span>Anisa Maryam</span></h2>
+    <p>I help <b>entrepreneurs</b>, <b>business owners</b>, and <b>professionals</b> turn their ideas into <b>creative designs</b> and <b>professional digital solutions</b> that strengthen their <b>online presence</b>.</p>
+    <div class="lbl">My services</div>
+    <ul class="chips" aria-label="Services">
+      <li>Cover pages</li><li>Banners</li><li>Social media posts</li><li>eBook design</li><li>Digital products</li><li>Presentations</li><li>MS Word formatting</li>
+    </ul>
+    <p>I focus on creating <b>visually appealing</b>, <b>professional</b>, and <b>purposeful</b> designs that help you <b>build your brand</b>, <b>engage your audience</b>, and make a <b>lasting impression</b> online.</p>
+    <p class="close">Let's bring your ideas to life with creativity and professionalism!</p>
+  </div>
+</div>
+</section>
+
+<section class="services" id="services">
+<style>
+.services{padding:clamp(1.5rem,5svh,3.5rem) 0;background:linear-gradient(180deg,transparent,var(--bg2) 8%,var(--bg2) 92%,transparent)}
+.sv-head{max-width:46rem;padding:clamp(.8rem,4svh,2rem) 0 clamp(.8rem,3svh,1.6rem)}
+.sv-head h2{margin:.5rem 0 .7rem}
+.sv-head p{color:var(--mute);font-size:.98rem}
+.sv-head .done{display:block;margin-top:.5rem;color:var(--fz);font-weight:700}
+.svc{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.7fr);gap:clamp(1rem,3.4vw,3rem);padding:clamp(1.3rem,4.2svh,2.4rem) 0;border-top:1px solid var(--line);align-items:center;scroll-snap-align:start}
+.svc.auto{min-height:0}
+@media (min-width:900px){.svc:not(.auto){min-height:calc(100svh - 8.5rem)}}
+.no{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px var(--fz);display:block;margin-bottom:.6rem}
+.svc h3{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,1.9vw,1.55rem);line-height:1.2;letter-spacing:-.015em;margin-bottom:.5rem}
+.svc .d{color:var(--mute);font-size:.96rem}
+.count{display:inline-block;margin-top:.8rem;padding:.3rem .8rem;border-radius:999px;background:var(--chip);border:1px solid var(--chipline);color:var(--fz);font-size:.78rem;font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.7fr);gap:clamp(1rem,3.4vw,3rem);align-items:center}
+.duo .lk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:1.4rem;align-items:center;padding-left:clamp(0rem,2vw,1.5rem);border-left:1px solid var(--line)}
+.gal{position:relative;min-width:0}
+.rail{--th:clamp(150px,31svh,290px);display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .15rem 1.1rem;scrollbar-width:thin;scrollbar-color:rgba(47,214,228,.4) transparent}
+.item{flex:none;min-width:11rem;width:calc(var(--th)*var(--w)/var(--h));scroll-snap-align:start;display:grid;gap:.6rem;align-content:start}
+.thumb{position:relative;display:block;width:calc(var(--th)*var(--w)/var(--h));height:var(--th);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:var(--stage);padding:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.thumb:hover{transform:translateY(-5px);border-color:var(--fz);box-shadow:0 20px 36px -18px var(--fz)}
+.thumb:hover img{transform:scale(1.05)}
+.cap h4{font-family:var(--display);font-weight:700;font-size:.98rem;line-height:1.25}
+.tag{display:inline-block;margin:.3rem 0 .25rem;font-family:var(--display);font-weight:700;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--fz)}
+.cap p{color:var(--mute);font-size:.84rem;line-height:1.45}
+.rbtns{display:flex;gap:.6rem;justify-content:flex-end}
+.rb{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:rgba(127,160,220,.08);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.rb:hover:not(:disabled){background:var(--ico-bg);color:var(--ico);border-color:var(--fz)}
+.rb:disabled{opacity:.3;cursor:default}
+.rb svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.dcard{border:1px solid var(--line);border-radius:1.3rem;background:var(--card);padding:.75rem;display:grid;gap:.65rem;min-width:0}
+.dstage{position:relative;overflow:hidden;border-radius:1rem;background:var(--stage);width:100%;aspect-ratio:16/9;max-height:min(300px,30svh);margin-inline:auto}
+.dstage.doc{aspect-ratio:4/3}
+.sl{position:absolute;inset:0}
+.sl img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sl.pan img{animation:pan var(--dur) linear both}
+@keyframes pan{from{object-position:50% 0}to{object-position:50% 100%}}
+.fx0.in{animation:fx0i .5s cubic-bezier(.2,.7,.2,1) both}.fx0.out{animation:fx0o .4s ease both}
+.fx1.in{animation:fx1i .55s cubic-bezier(.2,.7,.2,1) both}.fx1.out{animation:fx1o .4s ease both}
+.fx2.in{animation:fx2i .5s cubic-bezier(.2,.7,.2,1) both}.fx2.out{animation:fx2o .4s ease both}
+@keyframes fx0i{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+@keyframes fx0o{to{opacity:0;transform:translateX(-12%)}}
+@keyframes fx1i{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:none}}
+@keyframes fx1o{to{opacity:0;transform:scale(.92)}}
+@keyframes fx2i{from{opacity:0;transform:translateY(10%)}to{opacity:1;transform:none}}
+@keyframes fx2o{to{opacity:0;transform:translateY(-10%)}}
+.cnt{position:absolute;left:.6rem;bottom:.6rem;z-index:3;padding:.3rem .75rem;border-radius:999px;background:rgba(7,17,38,.82);color:#fff;font-family:var(--display);font-weight:600;font-size:.78rem}
+.exp{position:absolute;right:.6rem;top:.6rem;z-index:3;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#0b1f4a;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:transform .2s}
+.exp:hover{transform:scale(1.08)}
+.exp svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dcap{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:0 .3rem}
+.dcap h4{font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.25}
+.dcap .tag{margin:0;flex:none}
+.dcard>p{color:var(--mute);font-size:.86rem;padding:0 .3rem;margin-top:-.25rem}
+.ctl{display:flex;align-items:center;justify-content:center;gap:.6rem}
+.cb{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--line);background:rgba(127,160,220,.08);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.cb:hover{border-color:var(--fz);background:var(--ico-bg);color:var(--ico)}
+.cb svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cb svg.fl{fill:currentColor;stroke:none}
+.dots{display:flex;gap:.28rem;align-items:center;max-width:55%;flex-wrap:wrap;justify-content:center}
+.dots i{width:.38rem;height:.38rem;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+.dots i.on{width:1.3rem;background:var(--fz)}
+.dl{display:flex;justify-content:space-between;align-items:center;padding:.7rem .3rem .1rem;border-top:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--fz);text-decoration:none}
+.dl svg{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl:hover{text-decoration:underline}
+@media (max-width:900px){
+  .svc,.duo{grid-template-columns:minmax(0,1fr)}
+  .duo .lk{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:1.2rem}
+  .svc{min-height:0}
+  .rail{--th:clamp(210px,38svh,300px)}
+}
+@media (max-width:700px){.dgrid{grid-template-columns:1fr}.dstage{max-height:none}.duo .lk{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="sv-head rv">
+    <span class="kicker">Services</span>
+    <h2>What I Can Help You Create</h2>
+    <p>Creative design and document solutions that strengthen your brand, communicate your message clearly, and improve your online presence. <b class="done">Every sample below is a completed project from my own portfolio.</b></p>
+  </div>
+
+  <article class="svc" id="svc-covers">
+    <div class="rv"><span class="no">01</span><h3>Book Cover Design</h3><p class="d">Professional, eye-catching book covers that showcase your story.</p><span class="count">4 Completed Projects</span></div>
+    <div class="gal rv"><div class="rail" data-rail="covers" tabindex="0" aria-label="Book cover samples"></div><div class="rbtns"><button class="rb" data-dir="-1" aria-label="Previous samples"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" data-dir="1" aria-label="Next samples"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  </article>
+
+  <article class="svc auto" id="svc-formatting">
+    <div class="duo" style="grid-column:1/-1">
+      <div class="rv"><span class="no">02</span><h3>Book Formatting</h3><p class="d">Perfectly formatted book interiors ready for print or digital publishing.</p></div>
+      <div class="lk rv" id="svc-linkedin">
+        <div><span class="no">03</span><h3>LinkedIn Optimization</h3><p class="d">Build your professional brand with strategic LinkedIn visuals and content.</p></div>
+        <div class="gal"><div class="rail" data-rail="linkedin" tabindex="0" aria-label="LinkedIn samples"></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="svc" id="svc-social">
+    <div class="rv"><span class="no">04</span><h3>Social Media Design</h3><p class="d">Engaging designs that capture attention and drive engagement.</p><span class="count">4 Completed Projects</span></div>
+    <div class="gal rv"><div class="rail" data-rail="social" tabindex="0" aria-label="Social media samples"></div><div class="rbtns"><button class="rb" data-dir="-1" aria-label="Previous samples"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" data-dir="1" aria-label="Next samples"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  </article>
+
+  <article class="svc" id="svc-slides">
+    <div class="rv"><span class="no">05</span><h3>Professional Presentations</h3><p class="d">Visually appealing presentations that communicate your ideas with clarity and impact.</p><span class="count">2 Completed Presentations</span></div>
+    <div class="dgrid rv" data-cards="slides"></div>
+  </article>
+
+  <article class="svc" id="svc-word">
+    <div class="rv"><span class="no">06</span><h3>MS Word Documents</h3><p class="d">Well-formatted, professional documents with clean layouts and organized content.</p><span class="count">2 Completed Documents</span></div>
+    <div class="dgrid rv" data-cards="word"></div>
+  </article>
+
+  <article class="svc" id="svc-products">
+    <div class="rv"><span class="no">07</span><h3>Digital Products</h3><p class="d">Creative and professionally designed digital products that add value to your brand.</p><span class="count">5 Completed Projects</span></div>
+    <div class="gal rv"><div class="rail" data-rail="products" tabindex="0" aria-label="Digital product samples"></div><div class="rbtns"><button class="rb" data-dir="-1" aria-label="Previous samples"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" data-dir="1" aria-label="Next samples"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  </article>
+</div>
+</section>
+
+<section class="sec why" id="why-me">
+<style>
+.why-head{max-width:44rem;margin-bottom:clamp(.9rem,3svh,1.8rem)}
+.why-head h2{margin:.5rem 0 .6rem}
+.why-head p{color:var(--mute);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.6vw,1.2rem)}
+.card{position:relative;padding:clamp(.9rem,2.4svh,1.5rem) 1.3rem clamp(1rem,2.6svh,1.6rem);border-radius:1.4rem;border:1px solid var(--line);background:var(--card);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;width:12rem;height:12rem;right:-5rem;top:-5.5rem;border-radius:50%;background:radial-gradient(circle,rgba(47,214,228,.26),transparent 70%);opacity:.5;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--fz);box-shadow:0 22px 44px -26px var(--fz)}
+.card:hover::before{opacity:1}
+.ico{width:2.9rem;height:2.9rem;border-radius:.9rem;display:grid;place-items:center;background:var(--chip);border:1px solid var(--chipline);margin-bottom:.8rem}
+.ico svg{width:1.4rem;height:1.4rem;stroke:var(--fz);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card .n{position:absolute;right:1.1rem;top:1rem;font-family:var(--display);font-weight:800;font-size:.85rem;color:var(--mute);opacity:.6}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.25;margin-bottom:.4rem;letter-spacing:-.01em}
+.card p{color:var(--mute);font-size:.9rem;line-height:1.5}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="why-head rv">
+    <span class="kicker">Why choose me</span>
+    <h2>Why Clients Choose To Work With Me</h2>
+    <p>More than design: every project is built around clarity, creativity, and professional communication.</p>
+  </div>
+  <div class="grid">
+    <div class="card rv"><span class="n">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Brand-First Approach</h3><p>Every design is created with your brand identity, audience, and message in mind.</p></div>
+    <div class="card rv"><span class="n">02</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Clear Visual Communication</h3><p>I focus on making your message easy to understand, memorable, and visually impactful.</p></div>
+    <div class="card rv"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Professional &amp; Consistent Design</h3><p>Consistent visuals that strengthen recognition and build trust across every platform.</p></div>
+    <div class="card rv"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><h3>Collaborative Process</h3><p>Open communication, feedback-driven revisions, and a smooth client experience.</p></div>
+    <div class="card rv"><span class="n">05</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5"/></svg></div><h3>Attention To Detail</h3><p>From typography to layout, every element is intentionally crafted for maximum impact.</p></div>
+    <div class="card rv"><span class="n">06</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Results-Oriented Thinking</h3><p>Designs created not just to look good, but to support your business goals and growth.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="sec contact" id="contact">
+<style>
+.contact{background:linear-gradient(180deg,transparent,var(--bg2) 40%)}
+.contact .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,4vw,4rem);align-items:center}
+.contact .ask{font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fz)}
+.contact h2{font-weight:800;font-size:clamp(1.9rem,min(5vw,8.4svh),4.2rem);line-height:1.04;letter-spacing:-.035em;margin:.6rem 0 .9rem}
+.contact h2 span{display:block;background:var(--btn);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact .sub{color:var(--mute);max-width:52ch;font-size:clamp(.92rem,1vw + .3svh,1.05rem)}
+.chat{display:flex;gap:.9rem;align-items:center;margin:clamp(.8rem,2.4svh,1.4rem) 0;padding:.9rem 1.1rem;border-radius:1.2rem;border:1px solid var(--chipline);background:var(--chip);max-width:34rem}
+.chat .bub{flex:none;width:2.8rem;height:2.8rem;border-radius:.9rem;background:var(--btn);display:grid;place-items:center}
+.chat .bub svg{width:1.4rem;height:1.4rem;stroke:var(--btn-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat b{display:block;font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.chat span{display:block;color:var(--mute);font-size:.88rem;line-height:1.45;margin-top:.15rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.pl{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem .55rem .6rem;border-radius:999px;border:1px solid var(--chipline);background:var(--chip);text-decoration:none;font-weight:700;font-size:.92rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pl .ib{width:2.3rem;height:2.3rem;border-radius:50%}
+.pl .ib svg{width:1.1rem;height:1.1rem}
+.pl:hover{transform:translateY(-3px);border-color:var(--fz);box-shadow:0 12px 24px -14px var(--fz)}
+.pl:hover .ib{background:var(--btn);color:var(--btn-ink)}
+.reach{margin-top:.9rem;color:var(--mute);font-size:.92rem}
+.reach b{color:var(--ink)}
+.portrait{position:relative;display:grid;place-items:end center;align-self:stretch;min-height:min(66svh,34rem)}
+.portrait img{position:relative;height:min(66svh,34rem);width:auto;max-width:100%;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);filter:drop-shadow(0 22px 28px rgba(0,0,0,.4))}
+.portrait .band{position:absolute;left:50%;bottom:.9rem;translate:-50% 0;white-space:nowrap;padding:.55rem 1.2rem;border-radius:999px;background:var(--nav-bg);color:var(--nav-ink);box-shadow:0 12px 30px -14px rgba(0,0,0,.5);font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}.portrait{order:-1;min-height:0}.portrait img{height:min(44svh,21rem)}}
+</style>
+<div class="wrap">
+  <div class="rv">
+    <span class="ask">Have a project in mind?</span>
+    <h2>Let's Create <span>Something Meaningful.</span></h2>
+    <p class="sub">Have an idea, a project, or a question? I'd love to hear from you. Choose the easiest way to get in touch.</p>
+    <div class="chat">
+      <div class="bub"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
+      <div><b>Book a Free 1:1 Chat</b><span>Tell me what you're facing, and let's work together to solve it.</span></div>
+    </div>
+    <div class="links">
+      <a class="pl" href="mailto:abihasattar675@gmail.com"><span class="ib"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Email</a>
+      <a class="pl" href="https://www.linkedin.com/in/anisa-maryam-231477411/" target="_blank" rel="noopener"><span class="ib"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>LinkedIn</a>
+      <a class="pl" href="https://www.instagram.com/anisa.digitalhub/" target="_blank" rel="noopener"><span class="ib"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>Instagram</a>
+    </div>
+    <p class="reach"><b>abihasattar675@gmail.com</b> </p>
+  </div>
+  <div class="portrait rv">
+    <img src="img/contact.png" alt="Anisa Maryam standing with arms crossed" width="1000" height="1227" loading="lazy">
+    <div class="band">Your Satisfaction, Our Priority</div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<style>
+.foot{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(1.2rem,4svh,2.4rem) 0 1rem;scroll-snap-align:end}
+.fg{display:grid;grid-template-columns:1.3fr .8fr 1.2fr 1fr;gap:clamp(1rem,3vw,2.6rem)}
+.foot .fb{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:.5rem}
+.foot .fb b{color:var(--fz)}
+.foot p{color:var(--mute);font-size:.88rem;line-height:1.55;max-width:30ch}
+.foot h5{font-family:var(--display);font-weight:700;font-size:.95rem;margin-bottom:.7rem}
+.foot ul{list-style:none;padding:0;display:grid;gap:.4rem}
+.foot ul a{color:var(--mute);text-decoration:none;font-size:.88rem;transition:color .2s}
+.foot ul a:hover{color:var(--fz)}
+.foot .ico-row{margin-bottom:.9rem}
+.foot .ib{width:2.5rem;height:2.5rem;border-radius:.8rem}
+.foot .ib svg{width:1.2rem;height:1.2rem}
+.foot .em{color:var(--mute);font-size:.86rem;overflow-wrap:anywhere}
+.foot .copy{margin-top:clamp(.9rem,3svh,1.6rem);padding-top:.9rem;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.82rem}
+@media (max-width:900px){.fg{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fg{grid-template-columns:1fr}.foot p{max-width:none}}
+</style>
+<div class="wrap">
+  <div class="fg">
+    <div><div class="fb">Anisa Digital <b>Solutions</b></div><p>Creative design and document solutions that strengthen your brand and your online presence.</p></div>
+    <div><h5>Navigation</h5><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#why-me">Why Me</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h5>Services</h5><ul><li><a href="#svc-covers">Book Cover Design</a></li><li><a href="#svc-formatting">Book Formatting</a></li><li><a href="#svc-linkedin">LinkedIn Optimization</a></li><li><a href="#svc-social">Social Media Design</a></li><li><a href="#svc-slides">Professional Presentations</a></li><li><a href="#svc-word">MS Word Documents</a></li><li><a href="#svc-products">Digital Products</a></li></ul></div>
+    <div><h5>Follow</h5>
+      <div class="ico-row">
+        <a class="ib" href="https://www.linkedin.com/in/anisa-maryam-231477411/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a class="ib" href="https://www.instagram.com/anisa.digitalhub/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a class="ib" href="mailto:abihasattar675@gmail.com" aria-label="Email"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+      </div>
+      <h5>Contact Me</h5><div class="em">abihasattar675@gmail.com</div>
+    </div>
+  </div>
+  <div class="copy">&copy; 2026 Anisa Digital Solutions. All rights reserved.</div>
+</div>
+</footer>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Sample viewer" hidden>
+<style>
+.vw{position:fixed;inset:0;z-index:100;background:rgba(4,9,22,.95);backdrop-filter:blur(10px);display:flex;flex-direction:column;padding:.9rem clamp(.8rem,3vw,2rem) 1rem;color:#f5f9ff;animation:fade .3s both}
+.vw[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.vw-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.2rem 0 .7rem}
+.vw-title{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.vw-title small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:#aebfdf}
+.vw-tools{display:flex;gap:.5rem}
+.vb{width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid rgba(120,190,255,.25);background:rgba(255,255,255,.07);color:#f5f9ff;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.vb:hover{background:rgba(47,214,228,.18);border-color:#2fd6e4}
+.vb svg{width:1.2rem;height:1.2rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vb svg.fl{fill:currentColor;stroke:none}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:1.1rem;touch-action:pan-y}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.in-next{animation:inN .6s cubic-bezier(.2,.7,.2,1) both}
+.in-prev{animation:inP .6s cubic-bezier(.2,.7,.2,1) both}
+.out-next{animation:outN .5s ease both}
+.out-prev{animation:outP .5s ease both}
+@keyframes inN{from{opacity:0;transform:translateX(70px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes inP{from{opacity:0;transform:translateX(-70px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes outN{to{opacity:0;transform:translateX(-70px) scale(.96)}}
+@keyframes outP{to{opacity:0;transform:translateX(70px) scale(.96)}}
+.nav-b{position:absolute;top:50%;translate:0 -50%;z-index:2;background:rgba(7,17,38,.7)}
+.nav-b.pv{left:.5rem}.nav-b.nx{right:.5rem}
+.vw-bot{display:flex;align-items:center;gap:1rem;padding-top:.7rem}
+.count-t{font-family:var(--display);font-weight:600;font-size:.88rem;min-width:4rem}
+.bar{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fd6e4,#1a9fe0)}
+.bar i.run{animation:fill var(--dur,2s) linear forwards}
+@keyframes fill{to{width:100%}}
+</style>
+  <div class="vw-top">
+    <div class="vw-title" id="vw-title">Sample<small id="vw-sub"></small></div>
+    <div class="vw-tools">
+      <button class="vb" id="vw-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" class="fl"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="vb" id="vw-full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="vb" id="vw-close" aria-label="Close viewer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="stage" id="vw-stage">
+    <button class="vb nav-b pv" id="vw-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="vb nav-b nx" id="vw-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="vw-bot"><span class="count-t" id="vw-count">1 / 1</span><div class="bar"><i id="vw-bar"></i></div></div>
+</div>
+
+<script>
+const img=(n,w,h,t,tag,d)=>({src:'img/'+n,w,h,alt:t,title:t,tag,desc:d});
+const seq=(p,n,pad,w,h,alt)=>Array.from({length:n},(_,i)=>({src:'img/'+p+(pad?String(i+1).padStart(2,'0'):i+1)+'.jpg',w,h,alt:alt+' '+(i+1)}));
+const SETS={
+  covers:{kind:'img',title:'Book Cover Design',slides:[
+    img('cover1.jpg',474,712,'The Melanin and the Mist','Book cover','Memoir cover with a layered sunset silhouette.'),
+    img('cover2.jpg',474,730,'The Other Side','Book cover','Keyhole and butterfly for a hopeful, reflective story.'),
+    img('cover3.jpg',736,1104,'Haqiqat e Insan','Book cover','Black and cream cover with gold Urdu calligraphy.'),
+    img('cover4.jpg',474,842,'Beyond the Turn','Book cover','Bold red cover built around a winding path.')]},
+  linkedin:{kind:'img',title:'LinkedIn Optimization',slides:[img('linkedin1.jpg',474,592,'LinkedIn Profile Revamp','LinkedIn','Banners and profile photos for personal branding.')]},
+  social:{kind:'img',title:'Social Media Design',slides:[
+    img('social1.jpg',473,592,'Digital Marketing Post Series','Social media','Nine posts that share one consistent blue look.'),
+    img('social2.jpg',474,474,'Brand Mockup Set','Branding','A logo on cap, t-shirt, tote bag and cup.'),
+    img('social3.jpg',474,592,'Bold Portrait Post','Social media','High-contrast quote post with an orange outline.'),
+    img('social4.jpg',474,474,'Social Post Showcase','Social media','Post designs shown on a phone mockup.')]},
+  products:{kind:'img',title:'Digital Products',slides:[
+    img('prod1.jpg',473,588,'Luxury Skincare Poster','Digital product','Soft green product poster with bold GLOW type.'),
+    img('prod2.jpg',736,1104,'Hand Cream Advertisement','Digital product','Creative ad where a hand reaches out of a phone.'),
+    img('prod3.jpg',474,670,'Serum Product Ad','Digital product','Glossy serum advertisement with a mirror reflection.'),
+    img('prod4.jpg',474,592,'Burger Promo Post','Digital product','Food promotion with a clear call to action.'),
+    img('prod5.jpg',735,919,'Headphones Feature Panels','Digital product','Infographic panels that explain product features.')]},
+  privacy:{kind:'deck',title:'Digital Privacy in AI',tag:'PowerPoint',desc:'AI privacy, data protection and cybersecurity.',file:'files/Digital_Privacy_in_AI.pdf',dl:'Download as PDF',slides:seq('privacy-',20,true,1600,900,'Slide')},
+  tmpl:{kind:'deck',title:'PowerPoint Templates',tag:'PowerPoint',desc:'Presentation layouts, charts and slide styles.',file:'files/PowerPoint_Templates.pdf',dl:'Download as PDF',slides:seq('tmpl-',5,false,1067,600,'Template slide')},
+  onepage:{kind:'doc',title:'One-Page Template',tag:'MS Word',desc:'Clean, structured single-page document.',file:'files/One_Page_Template.pdf',dl:'Download as PDF',slides:[{src:'img/onepage-1.jpg',w:765,h:990,alt:'One-page insight sheet'}]},
+  report:{kind:'doc',title:'Executive Report',tag:'MS Word',desc:'Multi-page report with a cover page and clear sections.',file:'files/Executive_Report.pdf',dl:'Download as PDF',slides:seq('report-',5,false,745,1053,'Report page')}
+};
+const CARDS={slides:['privacy','tmpl'],word:['onepage','report']};
+const ARROW_L='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',ARROW_R='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+
+/* theme + menu */
+const root=document.documentElement,modeB=document.getElementById('mode');
+function setMode(m,save){root.setAttribute('data-mode',m);modeB.setAttribute('aria-label',m==='light'?'Switch to dark mode':'Switch to light mode');if(save){try{localStorage.setItem('adsMode',m)}catch(e){}}}
+setMode(root.getAttribute('data-mode')||'dark',false);
+modeB.addEventListener('click',()=>setMode(root.getAttribute('data-mode')==='light'?'dark':'light',true));
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+const links=[...document.querySelectorAll('[data-s]')];
+const secIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.s===e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['top','about','services','why-me','contact'].forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el)});
+
+/* image rails */
+for(const rail of document.querySelectorAll('[data-rail]')){
+  const k=rail.dataset.rail,items=SETS[k].slides;
+  rail.innerHTML=items.map((s,i)=>`<div class="item" style="--w:${s.w};--h:${s.h}"><button class="thumb" data-set="${k}" data-idx="${i}" aria-label="Open ${s.title}"><img src="${s.src}" alt="${s.alt}" width="${s.w}" height="${s.h}" loading="lazy"></button><div class="cap"><h4>${s.title}</h4><span class="tag">${s.tag}</span><p>${s.desc}</p></div></div>`).join('');
+  const btns=rail.parentElement.querySelectorAll('.rb');
+  const upd=()=>{if(!btns.length)return;btns[0].disabled=rail.scrollLeft<4;btns[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4};
+  btns.forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:b.dataset.dir*rail.clientWidth*.8,behavior:'smooth'})));
+  rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,300);upd();
+}
+
+/* live slideshow cards (presentations + documents) */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICON_PAUSE='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',ICON_PLAY='<path d="M7 4l13 8-13 8z"/>';
+for(const grid of document.querySelectorAll('[data-cards]')){
+  for(const key of CARDS[grid.dataset.cards]){
+    const set=SETS[key],n=set.slides.length,isDoc=set.kind==='doc',dur=isDoc?3200:2000;
+    const card=document.createElement('div');card.className='dcard';
+    card.innerHTML=`<div class="dstage${isDoc?' doc':''}"><span class="cnt"></span><button class="exp" aria-label="Open ${set.title} full screen"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+    <div class="dcap"><h4>${set.title}</h4><span class="tag">${set.tag}</span></div><p>${set.desc}</p>
+    <div class="ctl"><button class="cb pv" aria-label="Previous">${ARROW_L}</button><div class="dots">${set.slides.map(()=>'<i></i>').join('')}</div><button class="cb pp" aria-label="Pause"><svg class="fl" viewBox="0 0 24 24">${ICON_PAUSE}</svg></button><button class="cb nx" aria-label="Next">${ARROW_R}</button></div>
+    <a class="dl" href="${set.file}" download>${set.dl}<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>`;
+    grid.appendChild(card);
+    const stage=card.querySelector('.dstage'),cnt=card.querySelector('.cnt'),dots=[...card.querySelectorAll('.dots i')],pp=card.querySelector('.pp');
+    let i=-1,timer=null,paused=reduce,seen=false,first=true;
+    function go(next,dir){
+      next=(next+n)%n;const old=stage.querySelector('.sl:not(.out)');
+      if(old){old.classList.remove('in');old.classList.add('out');setTimeout(()=>old.remove(),450)}
+      const s=set.slides[next],sl=document.createElement('div');
+      sl.className='sl fx'+(next%3)+(first?'':' in')+(isDoc?' pan':'');if(isDoc)sl.style.setProperty('--dur',dur+'ms');
+      sl.innerHTML=`<img src="${s.src}" alt="${s.alt}">`;stage.insertBefore(sl,cnt);first=false;i=next;
+      cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+      dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+      const pre=new Image();pre.src=set.slides[(i+1)%n].src;
+      sched();
+    }
+    function sched(){clearTimeout(timer);if(paused||!seen||n<2)return;timer=setTimeout(()=>go(i+1,1),dur)}
+    function setPaused(p){paused=p;pp.querySelector('svg').innerHTML=p?ICON_PLAY:ICON_PAUSE;pp.setAttribute('aria-label',p?'Play':'Pause');sched()}
+    card.querySelector('.pv').addEventListener('click',()=>go(i-1,-1));
+    card.querySelector('.nx').addEventListener('click',()=>go(i+1,1));
+    pp.addEventListener('click',()=>setPaused(!paused));
+    card.querySelector('.exp').addEventListener('click',e=>openViewer(key,i,e.currentTarget));
+    go(0,1);setPaused(paused);
+    new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)sched();else clearTimeout(timer)},{threshold:.35}).observe(card);
+  }
+}
+
+
+/* stagger indexes for gentle reveal */
+document.querySelectorAll('.chips,.grid,.links,.dgrid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+document.querySelectorAll('.rail').forEach(r=>[...r.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+
+/* full-screen viewer */
+const vw=document.getElementById('vw'),stageV=document.getElementById('vw-stage'),bar=document.getElementById('vw-bar'),
+  playB=document.getElementById('vw-play'),fullB=document.getElementById('vw-full'),
+  prevB=document.getElementById('vw-prev'),nextB=document.getElementById('vw-next');
+let cur=null,vi=0,vtimer=null,vplaying=false,opener=null;
+const VDUR=2200;
+function show(i,dir){
+  const set=SETS[cur],n=set.slides.length,next=(i+n)%n,s=set.slides[next],first=!stageV.querySelector('img'),old=stageV.querySelector('img');
+  if(old){old.className=dir>=0?'out-next':'out-prev';setTimeout(()=>old.remove(),520)}
+  const el=document.createElement('img');el.src=s.src;el.alt=s.alt;el.className=first?'':(dir>=0?'in-next':'in-prev');
+  stageV.appendChild(el);vi=next;document.getElementById('vw-count').textContent=(vi+1)+' / '+n;
+  const pre=new Image();pre.src=set.slides[(vi+1)%n].src;vsched();
+}
+function vsched(){clearTimeout(vtimer);bar.className='';bar.style.width='0';if(!vplaying||SETS[cur].slides.length<2)return;void bar.offsetWidth;bar.style.setProperty('--dur',VDUR+'ms');bar.className='run';vtimer=setTimeout(()=>show(vi+1,1),VDUR)}
+function setVPlaying(on){vplaying=on;playB.querySelector('svg').innerHTML=on?ICON_PAUSE:ICON_PLAY;playB.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow');vsched()}
+function openViewer(k,i,from){
+  cur=k;opener=from;const set=SETS[k],multi=set.slides.length>1,live=set.kind==='deck';
+  document.getElementById('vw-title').firstChild.textContent=set.title;
+  document.getElementById('vw-sub').textContent=live?'Slideshow':(set.kind==='doc'?'Document pages':'Samples');
+  stageV.querySelectorAll('img').forEach(e=>e.remove());
+  prevB.hidden=nextB.hidden=!multi;playB.hidden=!live;
+  vw.hidden=false;document.body.style.overflow='hidden';show(Math.max(i,0),1);setVPlaying(live&&!reduce);
+  document.getElementById('vw-close').focus();
+}
+function closeViewer(){clearTimeout(vtimer);vplaying=false;vw.hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(opener)opener.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t)openViewer(t.dataset.set,+t.dataset.idx,t)});
+document.getElementById('vw-close').addEventListener('click',closeViewer);
+prevB.addEventListener('click',()=>show(vi-1,-1));nextB.addEventListener('click',()=>show(vi+1,1));
+playB.addEventListener('click',()=>setVPlaying(!vplaying));
+if(!vw.requestFullscreen)fullB.hidden=true;
+fullB.addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():vw.requestFullscreen().catch(()=>{})}catch(_){}});
+addEventListener('keydown',e=>{
+  if(vw.hidden)return;
+  if(e.key==='Escape')closeViewer();else if(e.key==='ArrowRight')show(vi+1,1);else if(e.key==='ArrowLeft')show(vi-1,-1);
+  else if(e.key===' '&&SETS[cur].kind==='deck'&&e.target.tagName!=='BUTTON'){e.preventDefault();setVPlaying(!vplaying)}
+});
+let sx=null;stageV.addEventListener('pointerdown',e=>{sx=e.clientX});
+stageV.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)show(vi+(d<0?1:-1),d<0?1:-1)});
+vw.addEventListener('click',e=>{if(e.target===vw)closeViewer()});
+</script>
+</body>
+</html>
